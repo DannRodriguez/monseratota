@@ -1,0 +1,34 @@
+/* Estilos para el Header y sus enlaces de navegación */
+.system-header {
+  .header-main-icon {
+    font-size: 24px;
+    color: #1890ff;
+  }
+
+  .header-nav-links {
+    margin-left: 24px;
+
+    .header-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      color: #595959;
+      font-weight: normal;
+      text-decoration: none;
+      transition: all 0.3s ease;
+
+      &:hover {
+        color: #1890ff;
+        background-color: #f0f5ff;
+      }
+
+      &.active {
+        color: #1890ff;
+        font-weight: bold;
+        background-color: #e6f7ff;
+      }
+    }
+  }
+}

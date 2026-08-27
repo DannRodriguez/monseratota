@@ -1,0 +1,215 @@
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100vw;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #9fbae6 100%);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  padding: 20px;
+  box-sizing: border-box;
+  
+  /* Esto rompe cualquier limitación heredada del #root global */
+  position: fixed; 
+  top: 0;
+  left: 0;
+  z-index: 9999;
+}
+
+.ant-message {
+  z-index: 99999 !important;
+}
+
+.auth-card {
+  background-color: #f2f3f3;
+  border-radius: 24px;
+  overflow: hidden;
+  width: 100%;
+  max-width: 900px;
+  min-height: 550px;
+  position: relative;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2), 0 5px 15px rgba(0, 0, 0, 0.1);
+  display: flex;
+  margin: auto;
+}
+
+.form-container {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  transition: all 0.6s ease-in-out;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50%;
+  box-sizing: border-box;
+
+  .auth-form {
+    background-color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 0 40px;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+  }
+}
+
+/* Formulario de Login */
+.sign-in-container {
+  left: 0;
+  z-index: 2;
+}
+
+.auth-card.active .sign-in-container {
+  transform: translateX(100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Formulario de Registro */
+.sign-up-container {
+  left: 0;
+  opacity: 0;
+  z-index: 1;
+}
+
+.auth-card.active .sign-up-container {
+  transform: translateX(100%);
+  opacity: 1;
+  z-index: 5;
+  animation: show 0.6s;
+}
+
+@keyframes show {
+  0%, 49.99% {
+    opacity: 0;
+    z-index: 1;
+  }
+  50%, 100% {
+    opacity: 1;
+    z-index: 5;
+  }
+}
+
+/* Panel Deslizante (Overlay) */
+.overlay-container {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  transition: transform 0.6s ease-in-out;
+  z-index: 100;
+}
+
+.auth-card.active .overlay-container {
+  transform: translateX(-100%);
+}
+
+.overlay {
+  background: #0d6efd;
+  background: linear-gradient(to right, #0a58ca, #0d6efd);
+  color: #fff;
+  position: relative;
+  left: -100%;
+  height: 100%;
+  width: 200%;
+  transform: translateX(0);
+  transition: transform 0.6s ease-in-out;
+}
+
+.auth-card.active .overlay {
+  transform: translateX(50%);
+}
+
+.overlay-panel {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  height: 100%;
+  width: 50%;
+  top: 0;
+  padding: 0 30px;
+  box-sizing: border-box;
+  transform: translateX(0);
+  transition: transform 0.6s ease-in-out;
+}
+
+.overlay-left {
+  transform: translateX(-200%);
+}
+
+.auth-card.active .overlay-left {
+  transform: translateX(0);
+}
+
+.overlay-right {
+  right: 0;
+  transform: translateX(0);
+}
+
+.auth-card.active .overlay-right {
+  transform: translateX(200%);
+}
+
+.button-blue,
+.button-white {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 28px;
+  min-width: 160px; /* Asegura que tengan el mismo ancho mínimo base */
+  font-family: var(--heading);
+  font-size: 16px;
+  font-weight: 500;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.button-blue {
+  margin-top: 15px;
+  background-color: #0d6efd; // Color azul
+  color: #ffffff;
+  border-color: #0d6efd;
+  
+  &:hover {
+    background-color: #0b5ed7;
+    border-color: #0a58ca;
+  }
+}
+
+.button-white {
+  background-color: transparent; // Color blanco
+  color: #fbfbfb;
+  border-color: #e7e9ec;
+
+  &:hover {
+    background-color: #f8f9fa;
+    border-color: #0b5ed7;
+  }
+}
+
+.container-login {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.tipografia-login-blue-panel-title {
+  font-weight: bold !important;
+  color: #ffffff !important;
+}
+
+.tipografia-login-blue-panel {
+  color: #ffffff !important;
+}
+

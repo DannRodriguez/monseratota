@@ -1,0 +1,38 @@
+/* Estilos de la clase ModalDelete */
+.generic-delete-modal {
+  .ant-modal-header {
+    margin-bottom: 16px;
+  }
+
+  .delete-modal-title {
+    color: #ff4d4f;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+
+    .delete-modal-icon {
+      font-size: 20px;
+    }
+  }
+
+  .delete-modal-content {
+    margin-top: 12px;
+    margin-bottom: 0;
+    color: #595959;
+    font-size: 14px;
+  }
+}
+
+/* Estilos de la clase ModalConfirm */
+.modal-title-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #1677ff;
+
+  .modal-icon-info {
+    font-size: 18px;
+    color: #1677ff;
+  }
+}

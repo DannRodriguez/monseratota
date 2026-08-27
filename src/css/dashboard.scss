@@ -1,0 +1,189 @@
+// ==========================================
+// Estilos del Contenedor / Tabla de Productos
+// ==========================================
+.products-table-container {
+  .product-image {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+
+  .product-info {
+    .product-name {
+      font-weight: 500;
+    }
+
+    .product-details {
+      font-size: 12px;
+
+      .product-barcode {
+        margin-top: 2px;
+      }
+    }
+  }
+}
+
+// Acciones del header de la tabla
+.table-header-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+
+  @media (max-width: 576px) {
+    width: 100%;
+
+    button {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+  }
+}
+
+// Botón personalizado de Vender
+.btn-sell-action {
+  background-color: #3a910e !important;
+  border-color: #3a910e !important;
+
+  &:hover,
+  &:focus {
+    background-color: #64b435 !important;
+    border-color: #64b435 !important;
+  }
+}
+
+// ==========================================
+// Estilos de Modales
+// ==========================================
+.modal-title-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+
+  .modal-icon-info {
+    color: #1890ff;
+    font-size: 20px;
+  }
+}
+
+// Contenedor principal dentro del Modal de Venta
+.selling-modal-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 8px;
+
+  // Campos de formulario dentro del modal
+  .selling-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    .field-label {
+      font-weight: 600;
+      color: #262626;
+    }
+
+    // Advertencia de stock insuficiente
+    .stock-warning-message {
+      background-color: #fff2f0;
+      border: 1px solid #ffccc7;
+      color: #ff4d4f;
+      padding: 6px 12px;
+      border-radius: 16px;
+      font-size: 13px;
+      display: inline-block;
+      width: fit-content;
+      margin-top: 4px;
+    }
+
+    // Estado de error en InputNumber
+    .input-error {
+      .ant-input-number {
+        border-color: #ff4d4f !important;
+      }
+    }
+  }
+
+  // Tarjeta de resumen del producto
+  .product-summary-card {
+    background-color: #f6f8fa;
+    padding: 14px 16px;
+    border-radius: 8px;
+    border: 1px solid #e1e4e8;
+
+    .ant-typography-secondary {
+      display: block;
+      margin-top: 4px;
+    }
+  }
+
+  // Botones de plataformas (Mercado Libre, TikTok, Venta Personal)
+  .platform-btn {
+    height: 48px;
+    font-weight: 600;
+    white-space: normal;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    transition: all 0.2s cubic-bezier(0.645, 0.045, 0.355, 1);
+
+    &:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    &.active {
+      transform: scale(1.02);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+  }
+
+  // Caja de resumen de total a cobrar (opcional)
+  .sale-summary-box {
+    background: #e6f7ff;
+    border: 1px solid #91d5ff;
+    padding: 14px 18px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .sale-total-price {
+      color: #1890ff;
+      font-weight: 700;
+    }
+  }
+}
+
+// ==========================================
+// Clases Helper / Utilidades
+// ==========================================
+.w-100 {
+  width: 100%;
+}
+
+.m-0 {
+  margin: 0 !important;
+}
+
+.mb-4 {
+  margin-bottom: 16px !important;
+}
+
+.mt-2 {
+  margin-top: 8px;
+}
+
+.mt-3 {
+  margin-top: 12px;
+}
+
+.mt-4 {
+  margin-top: 16px;
+}
